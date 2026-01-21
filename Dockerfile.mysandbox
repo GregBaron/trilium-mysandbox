@@ -1,0 +1,14 @@
+# MySandbox Trilium Notes with auto-login for iframe embedding
+# Based on official TriliumNext Docker image
+
+FROM triliumnext/notes:latest
+
+# Copy the modified login.ejs with auto-login functionality
+# Demo password: Demo123!
+COPY apps/server/src/assets/views/login.ejs \
+     /usr/src/app/assets/views/login.ejs
+
+# Ensure correct permissions
+RUN chmod 644 /usr/src/app/assets/views/login.ejs
+
+# The base image handles the rest (ports 8080, entrypoint, etc.)
